@@ -16,3 +16,29 @@ function elementIsVisibleInViewport(el, partiallyVisible = false) {
     top >= 0 && left >= 0 && bottom <= innerHeight && right <= innerWidth
 }
 ```
+### 函数节流
+```javascript
+function throttle(fn, interval = 300) {
+  let canRun = true;
+  return function () {
+    if (!canRun) return;
+    canRun = false;
+    fn.apply(this, arguments);
+    setTimeout(() => {
+      canRun = true;
+    }, interval);
+  };
+}
+```
+### 函数防抖
+```javascript
+function debounce(fn, interval = 300) {
+  let timeout = null;
+  return function () {
+    clearTimeout(timeout);
+    timeout = setTimeout(() => {
+      fn.apply(this, arguments);
+    }, interval);
+  };
+}
+```
