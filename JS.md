@@ -15,7 +15,7 @@ export const bottomVisible = () => {
 }
 ```
 ### <a name="2">2.判断元素是否在可视范围内</a>
->* partiallyVisible为是否为完全可见
+>* partiallyVisible为是否为部分可见
 ```javascript
 export const elementIsVisibleInViewport = (el, partiallyVisible = false) => {
   const {top, left, bottom, right} = el.getBoundingClientRect()
